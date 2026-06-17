@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Saúde — Escolha de Horário</title>
+    <link rel="stylesheet" href="SantaSaude.css">
+</head>
+<body>
+
+        <!-- Banner centralizado -->
+    <div class="banner-principal">
+        <div class="logo logo-banner">🏥</div>
+        <h1 class="banner-titulo">
+            <span class="santa">Santa</span> <span class="saude">Saúde</span>
+        </h1>
+        <p class="banner-sub">Cuidando de quem mais precisa</p>
+    </div>
+
+    <main class="horario-body">
+
+        <p class="page-title">Horários Disponíveis</p>
+        <p id="especialidade-titulo" style="text-align:center;color:#b0d4f1;margin-bottom:24px;font-size:16px;"></p>
+
+        <div class="horarios-grid">
+
+            <button class="hora-btn" onclick="selecionarHorario('07:30', this)">
+                <span>07:30</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('08:00', this)">
+                <span>08:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('09:00', this)">
+                <span>09:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('10:00', this)">
+                <span>10:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('11:00', this)">
+                <span>11:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('13:30', this)">
+                <span>13:30</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('14:30', this)">
+                <span>14:30</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('15:00', this)">
+                <span>15:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('16:00', this)">
+                <span>16:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+            <button class="hora-btn" onclick="selecionarHorario('17:00', this)">
+                <span>17:00</span>
+                <span class="check-icon">✅</span>
+            </button>
+
+        </div>
+
+        <div class="nav-horario">
+            <button class="btn btn-voltar" onclick="history.back()">← Voltar</button>
+            <button class="btn btn-avancar" id="btn-avancar" onclick="avancarHorario()">Avançar →</button>
+        </div>
+
+    </main>
+
+    <script src="SantaSaude.js"></script>
+</body>
+</html>

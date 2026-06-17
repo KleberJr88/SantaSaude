@@ -1,0 +1,543 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Bebas Neue", Palatino, "Book Antiqua", serif;
+}
+
+body {
+    background: #0b1f3a;
+    min-height: 100vh;
+    color: white;
+}
+
+/* Centralizando a logo em todas as telas */
+
+.banner-principal {
+    width: 100%;
+    background: #0b1f3a;
+    border-bottom: 1px solid rgba(127,200,255,.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 20px 18px;
+    gap: 6px;
+}
+
+.logo-banner {
+    width: 72px;
+    height: 72px;
+    font-size: 34px;
+    margin-bottom: 4px;
+}
+
+.banner-titulo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 4px;
+    line-height: 1;
+}
+
+.santa { color: #4fc3f7 !important; }
+.saude { color: #ef9a9a !important; }
+
+.banner-sub {
+    color: #7fc8ff;
+    font-size: 15px;
+    letter-spacing: .5px;
+}
+
+.logo {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #7fc8ff, #123f74);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    transition: all 1.5s ease;
+    box-shadow: 0 0 25px rgba(127,200,255,.6);
+}
+
+
+#topo {
+    position: fixed;
+    width: 100%;
+    height: 100vh;
+    background: #0b1f3a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 1.5s ease;
+    z-index: 999;
+}
+
+#topo .logo { transition: all 1.5s ease; }
+
+#topo .banner-titulo {
+    margin-top: 15px;
+    font-size: 56px;
+    transition: all 1.5s ease;
+}
+
+#topo .banner-sub {
+    margin-top: 10px;
+    font-size: 18px;
+    transition: all 1.5s ease;
+}
+
+#topo.animado {
+    height: auto;
+    position: relative;
+    flex-direction: column;
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid rgba(127,200,255,.2);
+}
+
+#topo.animado .logo {
+    width: 72px;
+    height: 72px;
+    font-size: 34px;
+}
+
+#topo.animado .banner-titulo { font-size: 42px; }
+#topo.animado .banner-sub    { font-size: 15px; }
+
+
+#cadastro {
+    padding-top: 30px;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 40px;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(80px);
+    pointer-events: none;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 1s ease;
+    pointer-events: auto;
+}
+
+.card {
+    width: 95%;
+    max-width: 650px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,.4);
+}
+
+.card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #7fc8ff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    margin-bottom: 6px;
+    font-size: 16px;
+    color: #b0d4f1;
+}
+
+.input-group input,
+.input-group select {
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    background: rgba(255,255,255,.9);
+    color: #0b1f3a;
+    font-family: "Palatino Linotype", serif;
+}
+
+.preview {
+    width: 140px;
+    height: 140px;
+    margin: 15px auto 0;
+    border-radius: 50%;
+    border: 3px solid #7fc8ff;
+    object-fit: cover;
+    display: block;
+    background: rgba(255,255,255,.1);
+}
+
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    font-family: "Palatino Linotype", serif;
+    background: linear-gradient(180deg, #1f5ea8, #0b1f3a);
+    transition: .3s;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px rgba(127,200,255,.5);
+}
+
+
+.principal-body {
+    padding-top: 20px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #0d2646 0%, #0b1f3a 60%);
+}
+
+.usuario-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(127,200,255,.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin: 20px auto;
+    width: 95%;
+    max-width: 700px;
+    backdrop-filter: blur(6px);
+}
+
+.usuario-foto {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid #4fc3f7;
+    object-fit: cover;
+    background: rgba(255,255,255,.1);
+    flex-shrink: 0;
+}
+
+.usuario-info h3 {
+    color: #7fc8ff;
+    font-size: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+}
+
+.usuario-info p {
+    font-size: 14px;
+    color: #b0d4f1;
+    margin-top: 4px;
+}
+
+.ultima-consulta {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #ef9a9a;
+}
+
+.opcoes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 95%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.opcao-btn {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(127,200,255,.25);
+    border-radius: 20px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all .3s ease;
+    color: white;
+    text-decoration: none;
+    backdrop-filter: blur(6px);
+}
+
+.opcao-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 24px rgba(127,200,255,.35);
+    border-color: #4fc3f7;
+    background: rgba(79,195,247,.1);
+}
+
+.opcao-icon { font-size: 42px; }
+
+.opcao-btn span {
+    font-size: 18px;
+    text-align: center;
+    line-height: 1.3;
+}
+
+
+.medico-body {
+    padding-top: 20px;
+    min-height: 100vh;
+}
+
+.page-title {
+    text-align: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #7fc8ff;
+    margin: 20px 0 30px;
+}
+
+.especialidades-lista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 0 20px 40px;
+}
+
+.esp-btn {
+    width: 100%;
+    max-width: 520px;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    font-family: "Palatino Linotype", serif;
+    background: linear-gradient(180deg, #1f5ea8 0%, #0d2a55 100%);
+    transition: all .3s ease;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.esp-btn:hover {
+    transform: scaleX(1.04) scaleY(1.06);
+    box-shadow: 0 8px 28px rgba(79,195,247,.4);
+}
+
+.esp-btn .icon { font-size: 26px; }
+
+.outros-campo {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.outros-campo.visivel { display: flex; }
+
+.outros-campo input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid #4fc3f7;
+    background: rgba(255,255,255,.08);
+    color: white;
+    font-size: 18px;
+    font-family: "Palatino Linotype", serif;
+    outline: none;
+}
+
+.outros-campo input::placeholder { color: #7fc8ff; }
+
+
+.horario-body {
+    padding-top: 20px;
+    min-height: 100vh;
+}
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    width: 95%;
+    max-width: 640px;
+    margin: 0 auto 30px;
+}
+
+.hora-btn {
+    padding: 18px 10px;
+    border-radius: 14px;
+    border: 2px solid #4fc3f7;
+    background: transparent;
+    color: #7fc8ff;
+    font-size: 20px;
+    font-family: "Palatino Linotype", serif;
+    cursor: pointer;
+    transition: all .3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hora-btn .check-icon { display: none; font-size: 18px; }
+
+.hora-btn:hover {
+    transform: scale(1.07);
+    box-shadow: 0 6px 22px rgba(79,195,247,.35);
+}
+
+.hora-btn.selecionado {
+    background: rgba(76,175,80,.2);
+    border-color: #66bb6a;
+    color: #a5d6a7;
+}
+
+.hora-btn.selecionado .check-icon { display: block; }
+
+.nav-horario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 95%;
+    max-width: 640px;
+    margin: 0 auto 30px;
+    gap: 12px;
+}
+
+.btn-voltar  { width: auto; padding: 14px 28px; font-size: 18px; }
+.btn-avancar {
+    width: auto; padding: 14px 28px; font-size: 18px;
+    background: linear-gradient(180deg, #2e7d32, #0b1f3a);
+    opacity: .4; pointer-events: none; transition: all .3s;
+}
+.btn-avancar.liberado { opacity: 1; pointer-events: auto; }
+
+
+.confirmar-body {
+    padding-top: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.resumo-card {
+    width: 95%;
+    max-width: 580px;
+    background: transparent;
+    border: 1.5px solid rgba(127,200,255,.3);
+    border-radius: 22px;
+    padding: 32px 28px;
+    backdrop-filter: blur(8px);
+    transition: transform .3s ease, box-shadow .3s ease;
+    margin-bottom: 30px;
+    cursor: default;
+}
+
+.resumo-card:hover {
+    transform: scale(1.025);
+    box-shadow: 0 0 30px rgba(127,200,255,.25);
+}
+
+.resumo-linha {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding-bottom: 14px;
+}
+
+.resumo-linha:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+.resumo-label {
+    font-size: 14px;
+    color: #7fc8ff;
+    min-width: 130px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.resumo-valor          { font-size: 20px; color: #f8f8f8; font-weight: bold; }
+.resumo-valor.destaque { color: #ef9a9a; }
+.resumo-valor.verde    { color: #a5d6a7; }
+
+.btn-confirmar {
+    width: 95%;
+    max-width: 580px;
+    padding: 20px;
+    font-size: 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 2px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #1f5ea8, #0b1f3a);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-confirmar:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 24px rgba(127,200,255,.5);
+}
+
+
+.registro-body {
+    padding-top: 20px;
+    min-height: 100vh;
+}
+
+.consulta-item {
+    width: 95%;
+    max-width: 640px;
+    margin: 0 auto 16px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(127,200,255,.2);
+    border-radius: 16px;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.consulta-status {
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-aguardando { background: rgba(255,152,0,.2); color: #ffb74d; border: 1px solid #ffb74d; }
+.status-realizada  { background: rgba(76,175,80,.2);  color: #a5d6a7;  border: 1px solid #66bb6a; }
+
+.sem-consultas {
+    text-align: center;
+    color: #7fc8ff;
+    font-size: 18px;
+    margin-top: 40px;
+    opacity: .7;
+}

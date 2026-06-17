@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Saúde — Confirmar Consulta</title>
+    <link rel="stylesheet" href="SantaSaude.css">
+</head>
+<body>
+
+        <!-- Banner centralizado -->
+    <div class="banner-principal">
+        <div class="logo logo-banner">🏥</div>
+        <h1 class="banner-titulo">
+            <span class="santa">Santa</span> <span class="saude">Saúde</span>
+        </h1>
+        <p class="banner-sub">Cuidando de quem mais precisa</p>
+    </div>
+
+    <main class="confirmar-body">
+
+        <p class="page-title">Resumo da Consulta</p>
+
+        <div class="resumo-card">
+
+            <div class="resumo-linha">
+                <span class="resumo-label">👤 Paciente</span>
+                <span class="resumo-valor" id="r-paciente">—</span>
+            </div>
+
+            <div class="resumo-linha">
+                <span class="resumo-label">🩺 Médico</span>
+                <span class="resumo-valor destaque" id="r-medico">—</span>
+            </div>
+
+            <div class="resumo-linha">
+                <span class="resumo-label">🔬 Especialidade</span>
+                <span class="resumo-valor" id="r-especialidade">—</span>
+            </div>
+
+            <div class="resumo-linha">
+                <span class="resumo-label">⏰ Horário</span>
+                <span class="resumo-valor verde" id="r-horario">—</span>
+            </div>
+
+            <div class="resumo-linha">
+                <span class="resumo-label">💳 Atendimento</span>
+                <span class="resumo-valor" id="r-atendimento">—</span>
+            </div>
+
+        </div>
+
+        <button class="btn-confirmar" onclick="confirmarConsulta()">
+            ✅ CONFIRMAR CONSULTA
+        </button>
+
+        <div style="margin-top:16px;">
+            <button class="btn" onclick="history.back()" style="width:auto;padding:12px 32px;font-size:16px;">
+                ← Voltar
+            </button>
+        </div>
+
+    </main>
+
+    <script src="SantaSaude.js"></script>
+</body>
+</html>

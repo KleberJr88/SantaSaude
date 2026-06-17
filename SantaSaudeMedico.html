@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Saúde — Escolher Médico</title>
+    <link rel="stylesheet" href="SantaSaude.css">
+</head>
+<body>
+
+        <!-- Banner centralizado -->
+    <div class="banner-principal">
+        <div class="logo logo-banner">🏥</div>
+        <h1 class="banner-titulo">
+            <span class="santa">Santa</span> <span class="saude">Saúde</span>
+        </h1>
+        <p class="banner-sub">Cuidando de quem mais precisa</p>
+    </div>
+
+    <main class="medico-body">
+
+        <p class="page-title">Escolha a Especialidade</p>
+
+        <div class="especialidades-lista">
+
+            <button class="esp-btn" onclick="escolherEspecialidade('Cardiologia', this)">
+                <span class="icon">❤️</span> Cardiologia
+            </button>
+
+            <button class="esp-btn" onclick="escolherEspecialidade('Ortopedia', this)">
+                <span class="icon">🦴</span> Ortopedia
+            </button>
+
+            <button class="esp-btn" onclick="escolherEspecialidade('Clínico Geral', this)">
+                <span class="icon">🩺</span> Clínico Geral
+            </button>
+
+            <button class="esp-btn" onclick="escolherEspecialidade('Dermatologia', this)">
+                <span class="icon">🔬</span> Dermatologia
+            </button>
+
+            <button class="esp-btn" onclick="escolherEspecialidade('Outros', this)">
+                <span class="icon">➕</span> Outros
+            </button>
+
+            <!-- Campo para "Outros" (Caso a pessoa queira algo em especifico) -->
+            <div class="outros-campo" id="campo-outros">
+                <input type="text" id="input-outros" placeholder="Descreva a especialidade desejada...">
+                <button class="btn" onclick="confirmarOutros()">Confirmar</button>
+            </div>
+
+        </div>
+
+        <div style="text-align:center;padding-bottom:30px;">
+            <button class="btn btn-voltar" onclick="history.back()" style="width:auto;padding:12px 32px;">
+                ← Voltar
+            </button>
+        </div>
+
+    </main>
+
+    <script src="SantaSaude.js"></script>
+</body>
+</html>
