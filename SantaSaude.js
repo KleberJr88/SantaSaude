@@ -239,3 +239,192 @@ window.addEventListener("DOMContentLoaded", () => {
         carregarRegistro();
     }
 });
+
+/* ===================== ACESSIBILIDADE ===================== */
+
+// ── Leitura em voz alta (TTS) ──────────────────────────────
+function lerTela() {
+    window.speechSynthesis.cancel();
+    // Coleta todo texto visível relevante, excluindo scripts/estilos
+    const textos = [];
+    document.querySelectorAll(
+        "h1, h2, h3, p, label, .opcao-btn span, .esp-btn, .hora-btn span:first-child, " +
+        ".resumo-label, .resumo-valor, .consulta-item strong, .consulta-item span, " +
+        ".usuario-info h3, .usuario-info p, .page-title, .banner-sub, .btn-confirmar, .btn"
+    ).forEach(el => {
+        const txt = el.innerText?.trim();
+        if (txt && txt.length > 1) textos.push(txt);
+    });
+
+    const frase = textos.join(". ");
+    const utterance = new SpeechSynthesisUtterance(frase);
+    utterance.lang = "pt-BR";
+    utterance.rate = 0.95;
+    utterance.pitch = 1;
+
+    // Prefere voz em português se disponível
+    const vozes = window.speechSynthesis.getVoices();
+    const vozPT = vozes.find(v => v.lang.startsWith("pt"));
+    if (vozPT) utterance.voice = vozPT;
+
+    window.speechSynthesis.speak(utterance);
+    mostrarToast("🔊 Lendo a tela...");
+}
+
+function pararLeitura() {
+    window.speechSynthesis.cancel();
+    mostrarToast("⏹ Leitura encerrada.");
+}
+
+// ── Toast de feedback ──────────────────────────────────────
+function mostrarToast(msg) {
+    let toast = document.getElementById("toast-voz");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "toast-voz";
+        document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add("visivel");
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => toast.classList.remove("visivel"), 2800);
+}
+
+// ── Reconhecimento de voz nos inputs ──────────────────────
+function ativarVoz(inputId, botao) {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+        mostrarToast("⚠️ Seu navegador não suporta reconhecimento de voz.");
+        return;
+    }
+
+    const rec = new SpeechRecognition();
+    rec.lang = "pt-BR";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+
+    botao.classList.add("ouvindo");
+    mostrarToast("🎤 Fale agora...");
+
+    rec.onresult = (e) => {
+        const texto = e.results[0][0].transcript;
+        const input = document.getElementById(inputId);
+        if (input) {
+            input.value = texto;
+            input.dispatchEvent(new Event("input"));
+        }
+        botao.classList.remove("ouvindo");
+        mostrarToast("✅ Captado: \"" + texto + "\"");
+    };
+
+    rec.onerror = () => {
+        botao.classList.remove("ouvindo");
+        mostrarToast("❌ Não foi possível captar. Tente novamente.");
+    };
+
+    rec.onend = () => botao.classList.remove("ouvindo");
+
+    rec.start();
+}
+
+// ── Barra de acessibilidade (injetada em todas as páginas) ─
+function criarBarraAcessibilidade() {
+    const barra = document.createElement("div");
+    barra.id = "barra-acessibilidade";
+    barra.innerHTML = `
+        <button class="acc-btn leitura" onclick="lerTela()"
+                data-tip="Ler tela em voz alta" aria-label="Ler tela em voz alta">
+            🔊
+        </button>
+        <button class="acc-btn parar" onclick="pararLeitura()"
+                data-tip="Parar leitura" aria-label="Parar leitura">
+            ⏹
+        </button>
+        <button class="acc-btn libras" onclick="abrirLibras()"
+                data-tip="Intérprete de Libras" aria-label="Abrir intérprete de Libras">
+            🤟
+        </button>
+    `;
+    document.body.appendChild(barra);
+}
+
+// ── VLibras (widget oficial de Libras) ────────────────────
+function abrirLibras() {
+    // Verifica se o VLibras já foi carregado
+    if (document.getElementById("vlibras-script")) {
+        // Já carregado — tenta ativar/mostrar
+        if (window.VLibras && window.VLibras.Widget) {
+            mostrarToast("🤟 VLibras ativado!");
+        } else {
+            mostrarToast("🤟 VLibras carregando...");
+        }
+        return;
+    }
+
+    mostrarToast("🤟 Carregando intérprete de Libras...");
+
+    // Div obrigatória do VLibras
+    const div = document.createElement("div");
+    div.setAttribute("vw", "");
+    div.className = "enabled";
+    div.innerHTML = `
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    `;
+    document.body.appendChild(div);
+
+    // CSS do VLibras
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://vlibras.gov.br/app/vlibras-plugin.css";
+    document.head.appendChild(link);
+
+    // Script do VLibras
+    const script = document.createElement("script");
+    script.id = "vlibras-script";
+    script.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+    script.onload = () => {
+        new window.VLibras.Widget("https://vlibras.gov.br/app");
+        mostrarToast("🤟 Intérprete de Libras ativo!");
+    };
+    document.body.appendChild(script);
+}
+
+// ── Injeta microfone nos inputs de texto ─────────────────
+function injetarMicrofones() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) return; // Sem suporte, não injeta
+
+    document.querySelectorAll("input[type=text], input[type=date], textarea").forEach(input => {
+        if (!input.id || input.closest(".input-voz-wrapper")) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "input-voz-wrapper";
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const mic = document.createElement("button");
+        mic.type = "button";
+        mic.className = "mic-btn";
+        mic.innerHTML = "🎤";
+        mic.title = "Clique e fale para preencher";
+        mic.setAttribute("aria-label", "Preencher por voz");
+        mic.onclick = () => ativarVoz(input.id, mic);
+        wrapper.appendChild(mic);
+    });
+}
+
+// ── Init acessibilidade ───────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+    criarBarraAcessibilidade();
+    // Microfones são injetados após animação (cadastro) ou imediatamente
+    if (document.getElementById("cadastro")) {
+        setTimeout(injetarMicrofones, 2000); // Aguarda splash
+    } else {
+        injetarMicrofones();
+    }
+    // Garante vozes carregadas para TTS
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+});

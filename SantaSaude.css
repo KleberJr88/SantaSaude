@@ -541,3 +541,124 @@ body {
     margin-top: 40px;
     opacity: .7;
 }
+
+/* ===================== LOGO IMAGEM ===================== */
+
+.logo-banner {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 4px;
+    box-shadow: 0 0 20px rgba(127,200,255,.5);
+    background: white;
+}
+
+/* ===================== ACESSIBILIDADE — BARRA FLUTUANTE ===================== */
+
+#barra-acessibilidade {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.acc-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+    transition: transform .2s, box-shadow .2s;
+    position: relative;
+}
+
+.acc-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 20px rgba(0,0,0,.5);
+}
+
+.acc-btn:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    right: 62px;
+    background: #1a3a5c;
+    color: white;
+    font-size: 13px;
+    font-family: "Palatino Linotype", serif;
+    padding: 5px 10px;
+    border-radius: 8px;
+    white-space: nowrap;
+    border: 1px solid rgba(127,200,255,.3);
+}
+
+.acc-btn.leitura  { background: linear-gradient(135deg, #1565c0, #0b1f3a); color: white; }
+.acc-btn.parar    { background: linear-gradient(135deg, #6a1111, #0b1f3a); color: white; }
+.acc-btn.libras   { background: linear-gradient(135deg, #1b5e20, #0b3320); color: white; }
+
+/* ===================== MICROFONE NOS INPUTS ===================== */
+
+.input-voz-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-voz-wrapper input,
+.input-voz-wrapper textarea {
+    flex: 1;
+    padding-right: 46px !important;
+}
+
+.mic-btn {
+    position: absolute;
+    right: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #7fc8ff;
+    padding: 4px;
+    transition: transform .2s, color .2s;
+    line-height: 1;
+}
+
+.mic-btn:hover  { transform: scale(1.2); color: #4fc3f7; }
+.mic-btn.ouvindo { color: #ef9a9a; animation: pulsar .8s infinite alternate; }
+
+@keyframes pulsar {
+    from { opacity: 1; }
+    to   { opacity: .4; }
+}
+
+/* Toast de feedback de voz */
+#toast-voz {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #1a3a5c;
+    color: #7fc8ff;
+    border: 1px solid #4fc3f7;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-family: "Palatino Linotype", serif;
+    opacity: 0;
+    transition: opacity .3s, transform .3s;
+    z-index: 9998;
+    pointer-events: none;
+}
+
+#toast-voz.visivel {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
